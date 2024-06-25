@@ -1,5 +1,5 @@
 """
-this is a project for some basic tools i make for myself. none are really ment to be functional
+this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
 """
 
 
@@ -16,23 +16,44 @@ class MyStack:
         self.stack = []
 
     def push(self, x):
+        """
+        use this method to add data into the top of the stack. all data types are supported.
+        this is the only way to enter data into the stack
+        """
         self.stack.append(x)
 
     def pop(self):
+        """
+        this method removes an item from the top of the stack and returns it to the caller.
+        """
         return self.stack.pop()
 
     def clear(self):
+        """
+        this method empties the stack and returns the empty stack to the caller
+        """
         self.stack = []
         return self.stack
 
     def len(self):
+        """
+        this method returns to the caller the length of the stack
+        """
         return len(self.stack)
 
     def look(self, x=0):
+        """
+        this method will show you an item on the stack. if there is no argument provided it will show the next item
+        on the stack, otherwise the item in the position provided.
+        """
         temp = self.stack.reverse()
         return self.stack[x]
 
     def sort(self):
+        """
+        arrange the stack in alphabetical order. the stack MUST only contain strings
+        """
+
         self.stack.sort()
         self.stack.reverse()
         return self.stack
@@ -53,17 +74,37 @@ class MyQue:
         self.que = []
 
     def push(self,x):
+        """
+        use this method to add data into the back of the que. all data types are supported.
+        this is the only way to enter data into the que
+         """
         self.que.append(x)
 
     def pop(self):
-        # len = len(self.que)
+        """
+        this method removes an item from the front of the que and returns it to the caller.
+        """
         return self.que.pop(0)
 
     def clear(self):
+        """
+        this method empties the que and returns it
+        """
         self.que = []
 
     def len(self):
+        """
+        this method returns the length of the que
+        """
         return len(self.que)
 
     def look(self, x=0):
         return self.que[x]
+
+    def sort(self):
+        """
+        arrange the stack in alphabetical order. the stack MUST only contain strings
+        """
+
+        self.que.sort()
+        return self.que
