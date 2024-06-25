@@ -1,6 +1,6 @@
 """
-this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
-Version 0.05
+this is a project for some basic tools I make for myself. none are really ment to be functional fpr anyone other than me
+Version 0.06
 """
 
 
@@ -89,7 +89,7 @@ class MyStack:
     def clean(self):
         temp = []
         for s in self.stack:
-            if s == None:
+            if s is None:
                 pass
             else:
                 temp.append(s)
@@ -103,6 +103,7 @@ class MyStack:
             else:
                 temp.append(s)
         self.stack = temp
+
 
 class MyQue:
     """
@@ -171,3 +172,12 @@ class MyQue:
             return False
         else:
             return True
+
+    def filter(self, x):
+        temp = []
+        for s in self.que:
+            if s == x:
+                pass
+            else:
+                temp.append(s)
+        self.que = temp

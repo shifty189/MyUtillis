@@ -1,10 +1,10 @@
 import unittest
 from Main import *
-from random import randrange
 
 """
-Version 0.05
+Version 0.06
 """
+
 
 class MyStackTestCase(unittest.TestCase):
     def test_stack_size(self):
@@ -142,6 +142,7 @@ class MyStackTestCase(unittest.TestCase):
         stack.filter(55)
         self.assertEqual(stack.list(), [1, 'this', 'thing', 5])
 
+
 class MyQueTestCase(unittest.TestCase):
     def test_que_size(self):
         que = MyQue()
@@ -232,6 +233,24 @@ class MyQueTestCase(unittest.TestCase):
     def test_isempty2(self):
         que = MyQue()
         self.assertEqual(que.isempty(), True, "que should be empty")
+
+    def test_filter(self):
+        que = MyQue()
+        que.push(1)
+        que.push(2)
+        que.filter(2)
+        self.assertEqual(que.pop(), 1, "2 should be removed")
+
+    def test_filter2(self):
+        que = MyQue()
+        que.push(1)
+        que.push('this')
+        que.push(55)
+        que.push('thing')
+        que.push(55)
+        que.push(5)
+        que.filter(55)
+        self.assertEqual(que.list(), [1, 'this', 'thing', 5])
 
 
 if __name__ == '__main__':
