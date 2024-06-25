@@ -2,7 +2,7 @@ import unittest
 from Main import *
 
 """
-Version 0.02
+Version 0.03
 """
 
 class MyStackTestCase(unittest.TestCase):
@@ -188,6 +188,15 @@ class MyQueTestCase(unittest.TestCase):
         que.push(4)
         que.push(5)
         self.assertEqual(que.list(), [1, 2, 3, 4, 5], "should be [1,2,3,4,5]")
+
+    def test_isempty(self):
+        que = MyQue()
+        que.push(1)
+        self.assertEqual(que.isempty(), False, "Que should not be empty")
+
+    def test_isempty2(self):
+        que = MyQue()
+        self.assertEqual(que.isempty(), True, "que should be empty")
 
 
 if __name__ == '__main__':

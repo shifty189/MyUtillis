@@ -1,6 +1,6 @@
 """
 this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
-Version 0.02
+Version 0.03
 """
 
 
@@ -148,3 +148,9 @@ class MyQue:
         for s in self.que:
             temp.append(s)
         return temp
+
+    def isempty(self):
+        if len(self.que) > 0:
+            return False
+        else:
+            return True
