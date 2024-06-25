@@ -1,5 +1,6 @@
 """
 this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
+Version 0.01
 """
 
 
@@ -11,6 +12,9 @@ class MyStack:
     pop() return the last item put on the stack and remove it
     len() return the size of the stack
     clear() empty the stack
+    look()
+    sort() alphabetically sort the stack
+    list() return a list of the content of the stack
     """
     def __init__(self):
         self.stack = []
@@ -46,19 +50,25 @@ class MyStack:
         this method will show you an item on the stack. if there is no argument provided it will show the next item
         on the stack, otherwise the item in the position provided.
         """
-        temp = self.stack.reverse()
+        self.stack.reverse()
         return self.stack[x]
 
     def sort(self):
         """
         arrange the stack in alphabetical order. the stack MUST only contain strings
         """
-
         self.stack.sort()
         self.stack.reverse()
         return self.stack
 
-
+    def list(self):
+        """
+        returns a list of the contents of the stack
+        """
+        temp = []
+        for s in self.stack:
+            temp.append(s)
+        return temp
 
 
 class MyQue:
@@ -73,7 +83,7 @@ class MyQue:
     def __init__(self):
         self.que = []
 
-    def push(self,x):
+    def push(self, x):
         """
         use this method to add data into the back of the que. all data types are supported.
         this is the only way to enter data into the que
@@ -99,12 +109,24 @@ class MyQue:
         return len(self.que)
 
     def look(self, x=0):
+        """
+        this method will show you an item on the que. if there is no argument provided it will show the next item
+        in the que, otherwise the item in the position provided.
+        """
         return self.que[x]
 
     def sort(self):
         """
         arrange the stack in alphabetical order. the stack MUST only contain strings
         """
-
         self.que.sort()
         return self.que
+
+    def list(self):
+        """
+        returns a list of the contents of the que
+        """
+        temp = []
+        for s in self.que:
+            temp.append(s)
+        return temp
