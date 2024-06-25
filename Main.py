@@ -28,6 +28,17 @@ class MyStack:
     def len(self):
         return len(self.stack)
 
+    def look(self, x=0):
+        temp = self.stack.reverse()
+        return self.stack[x]
+
+    def sort(self):
+        self.stack.sort()
+        self.stack.reverse()
+        return self.stack
+
+
+
 
 class MyQue:
     """
@@ -54,3 +65,5 @@ class MyQue:
     def len(self):
         return len(self.que)
 
+    def look(self, x=0):
+        return self.que[x]
