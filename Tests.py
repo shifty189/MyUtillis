@@ -2,7 +2,7 @@ import unittest
 from Main import *
 
 """
-Version 0.03
+Version 0.04
 """
 
 class MyStackTestCase(unittest.TestCase):
@@ -105,6 +105,14 @@ class MyStackTestCase(unittest.TestCase):
         stack = MyStack()
         stack.push(1)
         self.assertEqual(stack.isempty(), False, 'stack should not be empty')
+
+    def test_clean(self):
+        stack = MyStack()
+        stack.push(1)
+        stack.push(None)
+        stack.push(2)
+        stack.clean()
+        self.assertEqual(stack.len(), 2, '"None" object should be removed')
 
 
 class MyQueTestCase(unittest.TestCase):

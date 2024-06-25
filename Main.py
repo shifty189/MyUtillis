@@ -1,6 +1,6 @@
 """
 this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
-Version 0.03
+Version 0.04
 """
 
 
@@ -85,6 +85,9 @@ class MyStack:
             return True
         else:
             return False
+
+    def clean(self):
+        pass
 
 
 class MyQue:
