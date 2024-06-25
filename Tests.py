@@ -8,7 +8,41 @@ class MyStackTestCase(unittest.TestCase):
         stack.push(1)
         stack.push(2)
         stack.clear()
-        self.assertEqual(stack.len(), 0, 'the stack is not empty')  # add assertion here
+        self.assertEqual(stack.len(), 0, 'the stack is not empty')
+
+    def test_look(self):
+        stack = MyStack()
+
+        stack.push(1)
+        stack.push(2)
+        stack.push(3)
+        stack.push(4)
+        stack.push(5)
+        stack.push(6)
+
+        self.assertEqual(stack.look(), 6, 'answer should be 6')
+
+    def test_look2(self):
+        stack = MyStack()
+
+        stack.push(1)
+        stack.push(2)
+        stack.push(3)
+        stack.push(4)
+
+        self.assertEqual(stack.look(3), 1, 'answer should be 1')
+
+    def test_look3(self):
+        stack = MyStack()
+
+        stack.push(1)
+        stack.push(2)
+        stack.push(3)
+        stack.push(4)
+        stack.push(5)
+        stack.push(6)
+
+        self.assertEqual(stack.look(2), 4, 'answer should be 4')
 
     def test_push_pop(self):
         stack = MyStack()
@@ -28,6 +62,18 @@ class MyStackTestCase(unittest.TestCase):
         stack.push(4)
         stack.push(4)
         self.assertEqual(stack.len(), 4, 'stack size should be 4')
+
+    def test_sort(self):
+        stack = MyStack()
+
+        stack.push('d')
+        stack.push('1')
+        stack.push('b')
+        stack.push('z')
+        stack.push('c')
+        stack.sort()
+        self.assertEqual(stack.pop(), '1', 'should return b')
+        print(stack.look())
 
 class MyQueTestCase(unittest.TestCase):
     def test_push_pop(self):
@@ -55,6 +101,33 @@ class MyQueTestCase(unittest.TestCase):
         que.push(4)
         que.clear()
         self.assertEqual(que.len(), 0, 'que should be empty')
+
+    def test_look(self):
+        que = MyQue()
+
+        que.push(1)
+        que.push(2)
+        que.push(3)
+
+        self.assertEqual(que.look(), 1, 'should be 1')
+
+    def test_look2(self):
+        que = MyQue()
+
+        que.push(1)
+        que.push(2)
+        que.push(3)
+
+        self.assertEqual(que.look(2), 3, 'should be 3')
+
+    def test_look2(self):
+        que = MyQue()
+
+        que.push(1)
+        que.push(2)
+        que.push(3)
+
+        self.assertEqual(que.look(1), 2, 'should be 2')
 
 
 if __name__ == '__main__':
