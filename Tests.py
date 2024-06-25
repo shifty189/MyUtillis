@@ -2,10 +2,18 @@ import unittest
 from Main import *
 
 """
-Version 0.01
+Version 0.02
 """
 
 class MyStackTestCase(unittest.TestCase):
+    def test_stack_size(self):
+        stack = MyStack()
+        count = 9000000
+        while count > 0:
+            stack.push(count)
+            count -= 1
+        self.assertEqual(stack.len(), 9000000, 'stack should be 9 mill in length')
+
     def test_clear(self):
         stack = MyStack()
         stack.push(1)
@@ -21,7 +29,6 @@ class MyStackTestCase(unittest.TestCase):
         stack.push(4)
         stack.push(5)
         stack.push(6)
-
         self.assertEqual(stack.look(), 6, 'answer should be 6')
 
     def test_look2(self):
@@ -30,7 +37,6 @@ class MyStackTestCase(unittest.TestCase):
         stack.push(2)
         stack.push(3)
         stack.push(4)
-
         self.assertEqual(stack.look(3), 1, 'answer should be 1')
 
     def test_look3(self):
@@ -41,8 +47,17 @@ class MyStackTestCase(unittest.TestCase):
         stack.push(4)
         stack.push(5)
         stack.push(6)
-
         self.assertEqual(stack.look(2), 4, 'answer should be 4')
+
+    def test_peek(self):
+        stack = MyStack()
+        stack.push(1)
+        stack.push(2)
+        stack.push(3)
+        stack.push(4)
+        stack.push(5)
+        stack.push(6)
+        self.assertEqual(stack.peek(), 6, 'answer should be 6')
 
     def test_push_pop(self):
         stack = MyStack()
@@ -82,8 +97,25 @@ class MyStackTestCase(unittest.TestCase):
         stack.push(5)
         self.assertEqual(stack.list(), [1, 2, 3, 4, 5], "should be [1,2,3,4,5]")
 
+    def test_isempty(self):
+        stack = MyStack()
+        self.assertEqual(stack.isempty(), True, 'stack should be empty')
+
+    def test_isempty2(self):
+        stack = MyStack()
+        stack.push(1)
+        self.assertEqual(stack.isempty(), False, 'stack should not be empty')
+
 
 class MyQueTestCase(unittest.TestCase):
+    def test_que_size(self):
+        que = MyQue()
+        count = 9000000
+        while count > 0:
+            que.push(count)
+            count -= 1
+        self.assertEqual(que.len(), 9000000, 'que should be 9 mill in length')
+
     def test_push_pop(self):
         que = MyQue()
         que.push(1)
