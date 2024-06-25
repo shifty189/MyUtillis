@@ -1,8 +1,9 @@
 import unittest
 from Main import *
+from random import randrange
 
 """
-Version 0.04
+Version 0.05
 """
 
 class MyStackTestCase(unittest.TestCase):
@@ -114,6 +115,32 @@ class MyStackTestCase(unittest.TestCase):
         stack.clean()
         self.assertEqual(stack.len(), 2, '"None" object should be removed')
 
+    def test_clean2(self):
+        stack = MyStack()
+        stack.push(1)
+        stack.push(None)
+        stack.push(2)
+        stack.clean()
+        stack.pop()
+        self.assertEqual(stack.pop(), 1, '"None" object should be removed')
+
+    def test_filter(self):
+        stack = MyStack()
+        stack.push(1)
+        stack.push(2)
+        stack.filter(2)
+        self.assertEqual(stack.pop(), 1, "2 should be removed")
+
+    def test_filter2(self):
+        stack = MyStack()
+        stack.push(1)
+        stack.push('this')
+        stack.push(55)
+        stack.push('thing')
+        stack.push(55)
+        stack.push(5)
+        stack.filter(55)
+        self.assertEqual(stack.list(), [1, 'this', 'thing', 5])
 
 class MyQueTestCase(unittest.TestCase):
     def test_que_size(self):

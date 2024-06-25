@@ -1,6 +1,6 @@
 """
 this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
-Version 0.04
+Version 0.05
 """
 
 
@@ -87,8 +87,22 @@ class MyStack:
             return False
 
     def clean(self):
-        pass
+        temp = []
+        for s in self.stack:
+            if s == None:
+                pass
+            else:
+                temp.append(s)
+        self.stack = temp
 
+    def filter(self, x):
+        temp = []
+        for s in self.stack:
+            if s == x:
+                pass
+            else:
+                temp.append(s)
+        self.stack = temp
 
 class MyQue:
     """
