@@ -1,6 +1,9 @@
 import unittest
 from Main import *
 
+"""
+Version 0.01
+"""
 
 class MyStackTestCase(unittest.TestCase):
     def test_clear(self):
@@ -12,7 +15,6 @@ class MyStackTestCase(unittest.TestCase):
 
     def test_look(self):
         stack = MyStack()
-
         stack.push(1)
         stack.push(2)
         stack.push(3)
@@ -24,7 +26,6 @@ class MyStackTestCase(unittest.TestCase):
 
     def test_look2(self):
         stack = MyStack()
-
         stack.push(1)
         stack.push(2)
         stack.push(3)
@@ -34,7 +35,6 @@ class MyStackTestCase(unittest.TestCase):
 
     def test_look3(self):
         stack = MyStack()
-
         stack.push(1)
         stack.push(2)
         stack.push(3)
@@ -65,7 +65,6 @@ class MyStackTestCase(unittest.TestCase):
 
     def test_sort(self):
         stack = MyStack()
-
         stack.push('d')
         stack.push('b')
         stack.push('z')
@@ -74,10 +73,19 @@ class MyStackTestCase(unittest.TestCase):
         stack.sort()
         self.assertEqual(stack.pop(), 'a', 'should return b')
 
+    def test_list(self):
+        stack = MyStack()
+        stack.push(1)
+        stack.push(2)
+        stack.push(3)
+        stack.push(4)
+        stack.push(5)
+        self.assertEqual(stack.list(), [1, 2, 3, 4, 5], "should be [1,2,3,4,5]")
+
+
 class MyQueTestCase(unittest.TestCase):
     def test_push_pop(self):
         que = MyQue()
-
         que.push(1)
         que.push(2)
         que.push(3)
@@ -93,7 +101,6 @@ class MyQueTestCase(unittest.TestCase):
 
     def test_clear(self):
         que = MyQue()
-
         que.push(1)
         que.push(2)
         que.push(3)
@@ -103,7 +110,6 @@ class MyQueTestCase(unittest.TestCase):
 
     def test_look(self):
         que = MyQue()
-
         que.push(1)
         que.push(2)
         que.push(3)
@@ -112,16 +118,14 @@ class MyQueTestCase(unittest.TestCase):
 
     def test_look2(self):
         que = MyQue()
-
         que.push(1)
         que.push(2)
         que.push(3)
 
         self.assertEqual(que.look(2), 3, 'should be 3')
 
-    def test_look2(self):
+    def test_look3(self):
         que = MyQue()
-
         que.push(1)
         que.push(2)
         que.push(3)
@@ -143,6 +147,15 @@ class MyQueTestCase(unittest.TestCase):
         que.push(1)
         que.sort()
         self.assertEqual(que.look(), 1, 'result should be 1')
+
+    def test_list(self):
+        que = MyQue()
+        que.push(1)
+        que.push(2)
+        que.push(3)
+        que.push(4)
+        que.push(5)
+        self.assertEqual(que.list(), [1, 2, 3, 4, 5], "should be [1,2,3,4,5]")
 
 
 if __name__ == '__main__':
