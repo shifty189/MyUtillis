@@ -1,20 +1,22 @@
 """
 this is a project for some basic tools i make for myself. none are really ment to be functional fpr anyone other than me
-Version 0.01
+Version 0.02
 """
 
 
 class MyStack:
     """
-    this should follow first in last out.
+    this should follow first in last out. this stack is tested up to 9 mill in length
     functions
     push() add an object to the stack
     pop() return the last item put on the stack and remove it
     len() return the size of the stack
     clear() empty the stack
     look()
+    peek() same as look, but can only show the item on the top of the stack
     sort() alphabetically sort the stack
     list() return a list of the content of the stack
+    isempty() will return a True blool if the stack is empty, false otherwise
     """
     def __init__(self):
         self.stack = []
@@ -53,6 +55,14 @@ class MyStack:
         self.stack.reverse()
         return self.stack[x]
 
+    def peek(self, x=0):
+        """
+        this method will show you an item on the stack. if there is no argument provided it will show the next item
+        on the stack, otherwise the item in the position provided.
+        """
+        self.stack.reverse()
+        return self.stack[x]
+
     def sort(self):
         """
         arrange the stack in alphabetical order. the stack MUST only contain strings
@@ -70,10 +80,18 @@ class MyStack:
             temp.append(s)
         return temp
 
+    def isempty(self):
+        if len(self.stack) == 0:
+            return True
+        else:
+            return False
+
 
 class MyQue:
     """
     should have a first in first out class
+    this que is tested up to 9 mill in length
+    methods
     push() add item to the end of the line
     pop() returns item at the front of the line
     clear() empties the que
