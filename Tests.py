@@ -67,13 +67,12 @@ class MyStackTestCase(unittest.TestCase):
         stack = MyStack()
 
         stack.push('d')
-        stack.push('1')
         stack.push('b')
         stack.push('z')
+        stack.push('a')
         stack.push('c')
         stack.sort()
-        self.assertEqual(stack.pop(), '1', 'should return b')
-        print(stack.look())
+        self.assertEqual(stack.pop(), 'a', 'should return b')
 
 class MyQueTestCase(unittest.TestCase):
     def test_push_pop(self):
@@ -128,6 +127,22 @@ class MyQueTestCase(unittest.TestCase):
         que.push(3)
 
         self.assertEqual(que.look(1), 2, 'should be 2')
+
+    def test_letter_sort(self):
+        que = MyQue()
+        que.push("z")
+        que.push("b")
+        que.push("c")
+        que.sort()
+        self.assertEqual(que.look(), 'b', 'result should be b')
+
+    def test_number_sort(self):
+        que = MyQue()
+        que.push(2)
+        que.push(3)
+        que.push(1)
+        que.sort()
+        self.assertEqual(que.look(), 1, 'result should be 1')
 
 
 if __name__ == '__main__':
